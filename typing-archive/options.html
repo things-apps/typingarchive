@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typing Archive · control panel</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/128.png" width="44" height="44" alt="" />
+      <div>
+        <h1>Typing Archive</h1>
+        <p class="muted">Local-only record of what you type. Nothing leaves this device.</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="timeline">Timeline</button>
+      <button class="tab-btn" data-tab="snapshots">Snapshots</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ---------------------------------------------------------- timeline -->
+    <section class="panel active" id="panel-timeline">
+      <div class="toolbar">
+        <input id="tl-q" type="search" placeholder="Search typed text, field, page…" />
+        <input id="tl-host" type="search" placeholder="Site (mail.google.com)" list="tl-hosts" />
+        <datalist id="tl-hosts"></datalist>
+        <label class="date">From <input id="tl-from" type="date" /></label>
+        <label class="date">To <input id="tl-to" type="date" /></label>
+        <button id="tl-refresh" class="btn ghost">Refresh</button>
+        <span id="tl-info" class="muted"></span>
+      </div>
+      <div id="tl-list" class="timeline"></div>
+      <div class="center"><button id="tl-more" class="btn ghost hidden">Load more</button></div>
+    </section>
+
+    <!-- --------------------------------------------------------- snapshots -->
+    <section class="panel" id="panel-snapshots">
+      <div class="toolbar">
+        <label class="date">From <input id="sn-from" type="date" /></label>
+        <label class="date">To <input id="sn-to" type="date" /></label>
+        <button id="sn-refresh" class="btn ghost">Refresh</button>
+        <button id="sn-capture" class="btn">Capture now</button>
+        <span id="sn-info" class="muted"></span>
+      </div>
+      <div id="sn-grid" class="grid"></div>
+      <div class="center"><button id="sn-more" class="btn ghost hidden">Load more</button></div>
+    </section>
+
+    <!-- ---------------------------------------------------------- settings -->
+    <section class="panel" id="panel-settings">
+      <div class="cards">
+        <div class="card">
+          <h2>Capture</h2>
+          <label class="check">
+            <input type="checkbox" id="set-enabled" />
+            <span>Record what I type</span>
+          </label>
+          <p class="hint">
+            Text fields, textareas and editable regions are recorded. Hidden and file inputs never are.
+          </p>
+
+          <label class="check danger-check">
+            <input type="checkbox" id="set-secrets" />
+            <span>Also record password and payment fields</span>
+          </label>
+          <p class="hint warn">
+            Off by default. When on, the full contents of password, card and other sensitive fields
+            are stored as plain text in this browser profile. A small grey notice is shown on the
+            page while a password field is focused. Anyone who can open this panel or read this
+            profile can read those values.
+          </p>
+
+          <h3>Paused sites</h3>
+          <p class="hint">One hostname per line. Nothing is recorded on these.</p>
+          <textarea id="set-paused" rows="4" spellcheck="false" placeholder="bank.example.com&#10;mail.example.com"></textarea>
+
+          <h3>Only these sites</h3>
+          <p class="hint">If this list is non-empty, only these hosts are recorded.</p>
+          <textarea id="set-only" rows="3" spellcheck="false" placeholder="(leave empty for everywhere)"></textarea>
+        </div>
+
+        <div class="card">
+          <h2>Page snapshots</h2>
+          <label class="check">
+            <input type="checkbox" id="set-snapshots" />
+            <span>Take periodic snapshots of the visible tab</span>
+          </label>
+          <p class="hint">
+            Only the active tab of the focused browser window can be captured; other apps and
+            background windows are out of reach by design of the browser API.
+          </p>
+
+          <h3>Recording windows</h3>
+          <div id="windows" class="windows"></div>
+          <button id="add-window" class="btn ghost small">+ Add window</button>
+
+          <div class="row2">
+            <label>Gap between shots (seconds)
+              <input id="set-gap" type="number" min="20" max="600" step="5" />
+            </label>
+            <label>JPEG quality
+              <input id="set-quality" type="number" min="30" max="95" step="5" />
+            </label>
+          </div>
+
+          <div class="row2">
+            <label>Keep entries for (days)
+              <input id="set-retention" type="number" min="1" max="3650" step="1" />
+            </label>
+            <label>Max stored snapshots
+              <input id="set-maxshots" type="number" min="50" max="200000" step="50" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Control panel lock</h2>
+          <p class="hint" id="auth-state">No password set. Anyone using this browser profile can open this panel.</p>
+
+          <label class="field" id="auth-current-label">
+            Current password
+            <input id="auth-current" type="password" autocomplete="current-password" />
+          </label>
+
+          <div class="row2">
+            <label class="field">New password
+              <input id="auth-new" type="password" autocomplete="new-password" placeholder="at least 8 characters" />
+            </label>
+            <label class="field">Repeat new password
+              <input id="auth-confirm" type="password" autocomplete="new-password" />
+            </label>
+          </div>
+
+          <div class="buttons">
+            <button id="auth-save" class="btn">Save password</button>
+            <button id="auth-remove" class="btn danger" disabled>Remove password</button>
+            <button id="auth-lock" class="btn ghost" disabled>Lock now</button>
+          </div>
+          <p id="auth-msg" class="hint"></p>
+          <p class="hint">
+            The password gates this panel only. The archive itself stays unencrypted in the browser
+            profile, so disk encryption and an OS login password still matter. There is no recovery:
+            forget the password and you can only remove it by deleting the extension's storage.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Updates</h2>
+          <p class="hint">
+            Installed version <b id="ver-current">—</b> · <span id="upd-status">not checked yet</span>
+          </p>
+
+          <label class="check">
+            <input type="checkbox" id="set-updates" />
+            <span>Check GitHub for updates automatically</span>
+          </label>
+          <p class="hint">
+            This is the only outbound request the extension makes: it downloads this repo's
+            <code>manifest.json</code> and compares version numbers. No archive data, no identifiers.
+          </p>
+
+          <div class="row2">
+            <label class="field">Repository
+              <input id="set-repo" type="text" spellcheck="false" placeholder="owner/repo" />
+            </label>
+            <label class="field">Branch
+              <input id="set-branch" type="text" spellcheck="false" placeholder="main" />
+            </label>
+          </div>
+
+          <label class="field">Sub-folder in the repo
+            <input id="set-path" type="text" spellcheck="false" placeholder="typing-archive (empty = repo root)" />
+          </label>
+
+          <div class="buttons">
+            <button id="upd-check" class="btn">Check now</button>
+            <button id="upd-reload" class="btn ghost">Reload extension</button>
+            <button id="upd-open" class="btn ghost">Open repository</button>
+          </div>
+
+          <p class="hint">
+            Files update themselves: run <code>update.ps1</code> from the extension folder, or run
+            <code>install-autoupdate.ps1</code> once to schedule it. Chrome applies the new code after
+            <b>Reload extension</b> or a browser restart.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Data</h2>
+          <p class="hint" id="usage">calculating…</p>
+          <div class="buttons">
+            <button id="export-json" class="btn">Export events (JSON)</button>
+            <button id="export-csv" class="btn">Export events (CSV)</button>
+            <button id="export-shots" class="btn">Export snapshots (JSON)</button>
+            <button id="prune-now" class="btn ghost">Prune old data now</button>
+            <button id="clear-all" class="btn danger">Delete everything</button>
+          </div>
+          <p class="hint">
+            Snapshots are large. Exporting them produces a very big JSON file; the per-image
+            download button in the lightbox is usually a better idea.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- --------------------------------------------------------------- viewer -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Snapshot">
+    <div class="lightbox-inner">
+      <img id="lb-img" alt="" />
+      <div class="lightbox-bar">
+        <span id="lb-meta" class="muted"></span>
+        <span class="spacer"></span>
+        <button id="lb-download" class="btn small">Download</button>
+        <button id="lb-delete" class="btn small danger">Delete</button>
+        <button id="lb-close" class="btn small ghost">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------------------- lock -->
+  <div id="lock" class="lock hidden">
+    <form id="lock-form" class="lock-card" autocomplete="off">
+      <img src="icons/128.png" width="56" height="56" alt="" />
+      <h2>Typing Archive is locked</h2>
+      <p class="hint">Enter the control-panel password to see the archive.</p>
+      <input id="lock-pass" type="password" autocomplete="current-password" placeholder="Password" autofocus />
+      <button class="btn primary" type="submit">Unlock</button>
+      <p id="lock-error" class="error hidden">Wrong password.</p>
+    </form>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
