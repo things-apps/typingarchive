@@ -1,0 +1,15 @@
+{
+  "appName": {
+    "message": "Typing Archive (local only)",
+    "description": "Extension name shown in the browser and the store."
+  },
+  "appShortName": {
+    "message": "Typing Archive"
+  },
+  "appDesc": {
+    "message": "A private, local-only journal of what you type into forms, with a timestamped timeline and scheduled page snapshots. No network code, nothing ever leaves this machine."
+  },
+  "actionTitle": {
+    "message": "Typing Archive"
+  }
+}

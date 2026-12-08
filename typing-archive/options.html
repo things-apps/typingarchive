@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Typing Archive · control panel</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/128.png" width="44" height="44" alt="" />
+      <div>
+        <h1>Typing Archive</h1>
+        <p class="muted" data-i18n="app.tagline">Local-only record of what you type. Nothing leaves this device.</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-tab="timeline" data-i18n="tab.timeline">Timeline</button>
+      <button class="tab-btn" data-tab="snapshots" data-i18n="tab.snapshots">Snapshots</button>
+      <button class="tab-btn" data-tab="settings" data-i18n="tab.settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ---------------------------------------------------------- timeline -->
+    <section class="panel active" id="panel-timeline">
+      <div class="toolbar">
+        <input id="tl-q" type="search" data-i18n-placeholder="tl.search" placeholder="Search typed text, field, page…" />
+        <input id="tl-host" type="search" data-i18n-placeholder="tl.host" placeholder="Site (mail.google.com)" list="tl-hosts" />
+        <datalist id="tl-hosts"></datalist>
+        <label class="date"><span data-i18n="common.from">From</span> <input id="tl-from" type="date" /></label>
+        <label class="date"><span data-i18n="common.to">To</span> <input id="tl-to" type="date" /></label>
+        <button id="tl-refresh" class="btn ghost" data-i18n="common.refresh">Refresh</button>
+        <span id="tl-info" class="muted"></span>
+      </div>
+      <div id="tl-list" class="timeline"></div>
+      <div class="center"><button id="tl-more" class="btn ghost hidden" data-i18n="common.loadMore">Load more</button></div>
+    </section>
+
+    <!-- --------------------------------------------------------- snapshots -->
+    <section class="panel" id="panel-snapshots">
+      <div class="toolbar">
+        <label class="date"><span data-i18n="common.from">From</span> <input id="sn-from" type="date" /></label>
+        <label class="date"><span data-i18n="common.to">To</span> <input id="sn-to" type="date" /></label>
+        <button id="sn-refresh" class="btn ghost" data-i18n="common.refresh">Refresh</button>
+        <button id="sn-capture" class="btn" data-i18n="sn.capture">Capture now</button>
+        <span id="sn-info" class="muted"></span>
+      </div>
+      <div id="sn-grid" class="grid"></div>
+      <div class="center"><button id="sn-more" class="btn ghost hidden" data-i18n="common.loadMore">Load more</button></div>
+    </section>
+
+    <!-- ---------------------------------------------------------- settings -->
+    <section class="panel" id="panel-settings">
+      <div class="cards">
+        <div class="card">
+          <h2 data-i18n="set.capture.title">Capture</h2>
+          <label class="check">
+            <input type="checkbox" id="set-enabled" />
+            <span data-i18n="set.enabled">Record what I type</span>
+          </label>
+          <p class="hint" data-i18n="set.capture.hint">
+            Text fields, textareas and editable regions are recorded. Hidden and file inputs never are.
+          </p>
+
+          <label class="check danger-check">
+            <input type="checkbox" id="set-secrets" />
+            <span data-i18n="set.secrets">Also record password and payment fields</span>
+          </label>
+          <p class="hint warn" data-i18n="set.secrets.hint">
+            Off by default. When on, the full contents of password, card and other sensitive fields are stored as plain text in this browser profile. A small grey notice is shown on the page while a password field is focused. Anyone who can open this panel or read this profile can read those values.
+          </p>
+
+          <h3 data-i18n="set.paused.title">Paused sites</h3>
+          <p class="hint" data-i18n="set.paused.hint">One hostname per line. Nothing is recorded on these.</p>
+          <textarea id="set-paused" rows="4" spellcheck="false" placeholder="bank.example.com&#10;mail.example.com"></textarea>
+
+          <h3 data-i18n="set.only.title">Only these sites</h3>
+          <p class="hint" data-i18n="set.only.hint">If this list is non-empty, only these hosts are recorded.</p>
+          <textarea id="set-only" rows="3" spellcheck="false" data-i18n-placeholder="set.only.ph" placeholder="(leave empty for everywhere)"></textarea>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="set.snaps.title">Page snapshots</h2>
+          <label class="check">
+            <input type="checkbox" id="set-snapshots" />
+            <span data-i18n="set.snaps.enabled">Take periodic snapshots of the visible tab</span>
+          </label>
+          <p class="hint" data-i18n="set.snaps.hint">
+            Only the active tab of the focused browser window can be captured; other apps and background windows are out of reach by design of the browser API.
+          </p>
+
+          <h3 data-i18n="set.windows.title">Recording windows</h3>
+          <div id="windows" class="windows"></div>
+          <button id="add-window" class="btn ghost small" data-i18n="set.windows.add">+ Add window</button>
+
+          <div class="row2">
+            <label><span data-i18n="set.gap">Gap between shots (seconds)</span>
+              <input id="set-gap" type="number" min="20" max="600" step="5" />
+            </label>
+            <label><span data-i18n="set.quality">JPEG quality</span>
+              <input id="set-quality" type="number" min="30" max="95" step="5" />
+            </label>
+          </div>
+
+          <div class="row2">
+            <label><span data-i18n="set.retention">Keep entries for (days)</span>
+              <input id="set-retention" type="number" min="1" max="3650" step="1" />
+            </label>
+            <label><span data-i18n="set.maxshots">Max stored snapshots</span>
+              <input id="set-maxshots" type="number" min="50" max="200000" step="50" />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="set.lock.title">Control panel lock</h2>
+          <p class="hint" id="auth-state" data-i18n="set.lock.none">No password set. Anyone using this browser profile can open this panel.</p>
+
+          <label class="field" id="auth-current-label">
+            <span data-i18n="set.lock.current">Current password</span>
+            <input id="auth-current" type="password" autocomplete="current-password" />
+          </label>
+
+          <div class="row2">
+            <label class="field"><span data-i18n="set.lock.new">New password</span>
+              <input id="auth-new" type="password" autocomplete="new-password" data-i18n-placeholder="set.lock.new.ph" placeholder="at least 8 characters" />
+            </label>
+            <label class="field"><span data-i18n="set.lock.repeat">Repeat new password</span>
+              <input id="auth-confirm" type="password" autocomplete="new-password" />
+            </label>
+          </div>
+
+          <div class="buttons">
+            <button id="auth-save" class="btn" data-i18n="set.lock.save">Save password</button>
+            <button id="auth-remove" class="btn danger" disabled data-i18n="set.lock.remove">Remove password</button>
+            <button id="auth-lock" class="btn ghost" disabled data-i18n="set.lock.locknow">Lock now</button>
+          </div>
+          <p id="auth-msg" class="hint"></p>
+          <p class="hint" data-i18n="set.lock.hint">
+            The password gates this panel only. The archive itself stays unencrypted in the browser profile, so disk encryption and an OS login password still matter. There is no recovery: forget the password and you can only remove it by deleting the extension's storage.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="set.upd.title">Update</h2>
+
+          <div class="sources">
+            <button id="src-github" type="button" class="source active">
+              <span class="source-title" data-i18n="set.upd.viaGithub">Update via GitHub</span>
+              <span class="source-desc" id="src-github-desc">things-apps/typingarchive · main</span>
+              <span class="source-badge" data-i18n="set.upd.badgeAvailable">Available</span>
+            </button>
+            <button id="src-lib" type="button" class="source locked" disabled aria-disabled="true">
+              <span class="source-title" data-i18n="set.upd.viaLib">Update via Things! Program Library</span>
+              <span class="source-desc" data-i18n="set.upd.viaLibDesc">Not available yet</span>
+              <span class="source-badge" data-i18n="set.upd.badgeUnavailable">Unavailable</span>
+            </button>
+          </div>
+
+          <div class="source-panel">
+            <p class="hint">
+              <span data-i18n="set.upd.current">Installed version</span>
+              <b id="ver-current">—</b> ·
+              <span id="upd-status" data-i18n="set.upd.notChecked">not checked yet</span>
+            </p>
+
+            <label class="check">
+              <input type="checkbox" id="set-updates" />
+              <span data-i18n="set.upd.auto">Check GitHub for updates automatically</span>
+            </label>
+            <p class="hint" data-i18n="set.upd.netHint">
+              This is the only outbound request the extension makes: it downloads this repo's manifest.json and compares version numbers. No archive data, no identifiers.
+            </p>
+
+            <div class="row2">
+              <label class="field"><span data-i18n="set.upd.repo">Repository</span>
+                <input id="set-repo" type="text" spellcheck="false" placeholder="owner/repo" />
+              </label>
+              <label class="field"><span data-i18n="set.upd.branch">Branch</span>
+                <input id="set-branch" type="text" spellcheck="false" placeholder="main" />
+              </label>
+            </div>
+
+            <label class="field"><span data-i18n="set.upd.path">Sub-folder in the repo</span>
+              <input id="set-path" type="text" spellcheck="false" data-i18n-placeholder="set.upd.path.ph" placeholder="typing-archive (empty = repo root)" />
+            </label>
+
+            <div class="buttons">
+              <button id="upd-check" class="btn" data-i18n="set.upd.check">Check now</button>
+              <button id="upd-reload" class="btn ghost" data-i18n="set.upd.reload">Reload extension</button>
+              <button id="upd-open" class="btn ghost" data-i18n="set.upd.open">Open repository</button>
+            </div>
+
+            <p class="hint" data-i18n="set.upd.fileHint">
+              Files update themselves: run update.ps1 from the extension folder, or run install-autoupdate.ps1 once to schedule it. Chrome applies the new code after Reload extension or a browser restart.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="set.lang.title">Language</h2>
+          <p class="hint" data-i18n="set.lang.hint">Interface language. Changes apply immediately.</p>
+          <label class="field"><span data-i18n="set.lang.choose">Language</span>
+            <select id="set-lang"></select>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="set.data.title">Data</h2>
+          <p class="hint" id="usage" data-i18n="set.data.calculating">calculating…</p>
+          <div class="buttons">
+            <button id="export-json" class="btn" data-i18n="set.data.exportJson">Export events (JSON)</button>
+            <button id="export-csv" class="btn" data-i18n="set.data.exportCsv">Export events (CSV)</button>
+            <button id="export-shots" class="btn" data-i18n="set.data.exportShots">Export snapshots (JSON)</button>
+            <button id="prune-now" class="btn ghost" data-i18n="set.data.prune">Prune old data now</button>
+            <button id="clear-all" class="btn danger" data-i18n="set.data.clear">Delete everything</button>
+          </div>
+          <p class="hint" data-i18n="set.data.hint">
+            Snapshots are large. Exporting them produces a very big JSON file; the per-image download button in the lightbox is usually a better idea.
+          </p>
+          <div class="uninstall-row">
+            <button id="uninstall" class="btn danger" data-i18n="set.data.uninstall">Uninstall TypingArchive</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- --------------------------------------------------------------- viewer -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Snapshot">
+    <div class="lightbox-inner">
+      <img id="lb-img" alt="" />
+      <div class="lightbox-bar">
+        <span id="lb-meta" class="muted"></span>
+        <span class="spacer"></span>
+        <button id="lb-download" class="btn small" data-i18n="common.download">Download</button>
+        <button id="lb-delete" class="btn small danger" data-i18n="common.delete">Delete</button>
+        <button id="lb-close" class="btn small ghost" data-i18n="common.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ----------------------------------------------------------------- lock -->
+  <div id="lock" class="lock hidden">
+    <form id="lock-form" class="lock-card" autocomplete="off">
+      <img src="icons/128.png" width="56" height="56" alt="" />
+      <h2 data-i18n="lock.title">Typing Archive is locked</h2>
+      <p class="hint" data-i18n="lock.hint">Enter the control-panel password to see the archive.</p>
+      <input id="lock-pass" type="password" autocomplete="current-password" data-i18n-placeholder="lock.placeholder" placeholder="Password" autofocus />
+      <button class="btn primary" type="submit" data-i18n="lock.unlock">Unlock</button>
+      <p id="lock-error" class="error hidden" data-i18n="lock.wrong">Wrong password.</p>
+    </form>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

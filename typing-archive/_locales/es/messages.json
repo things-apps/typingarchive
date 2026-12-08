@@ -1,0 +1,15 @@
+{
+  "appName": {
+    "message": "Typing Archive (solo local)",
+    "description": "Nombre de la extensión mostrado en el navegador."
+  },
+  "appShortName": {
+    "message": "Typing Archive"
+  },
+  "appDesc": {
+    "message": "Registro privado y local de lo que escribes en formularios, con una cronología con marcas de tiempo y capturas de pantalla programadas. Sin código de red: nada sale nunca de este equipo."
+  },
+  "actionTitle": {
+    "message": "Typing Archive"
+  }
+}

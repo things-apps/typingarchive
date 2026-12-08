@@ -1,0 +1,15 @@
+{
+  "appName": {
+    "message": "Typing Archive (local uniquement)",
+    "description": "Nom de l'extension affiché dans le navigateur."
+  },
+  "appShortName": {
+    "message": "Typing Archive"
+  },
+  "appDesc": {
+    "message": "Journal privé et local de ce que vous tapez dans les formulaires, avec une chronologie horodatée et des captures d'écran planifiées. Aucun code réseau, rien ne quitte jamais cette machine."
+  },
+  "actionTitle": {
+    "message": "Typing Archive"
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Typing Archive</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <img src="icons/48.png" width="34" height="34" alt="" />
+    <div>
+      <h1>Typing Archive</h1>
+      <p id="status" class="muted">local only</p>
+    </div>
+  </header>
+
+  <button id="state" class="state" type="button" title="Open the control panel to change this">
+    <span class="tick" aria-hidden="true">✓</span>
+    <span id="stateLabel">ENABLED</span>
+  </button>
+
+  <div class="stat">
+    <b id="todayCount">0</b>
+    <span data-i18n="popup.today">entries today</span>
+  </div>
+
+  <div id="recRow" class="rec hidden">
+    <span class="dot"></span>
+    <span id="recText"></span>
+  </div>
+
+  <p id="updateRow" class="update hidden" data-i18n="popup.update">Update available — open the control panel</p>
+
+  <button id="open" class="btn primary" data-i18n="popup.open">Open control panel</button>
+  <p class="foot muted" data-i18n="popup.foot">Stored in this browser only.</p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
